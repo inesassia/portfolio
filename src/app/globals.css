@@ -115,6 +115,19 @@ body {
   animation-play-state: paused;
 }
 
+/* Ligne de filtres qu'on fait glisser au doigt sur téléphone */
+.defile-x {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+.defile-x::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 40rem) {
+  .defile-x { mask-image: none; }
+}
+
 .caret {
   animation: blink 1s step-end infinite;
 }

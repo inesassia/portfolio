@@ -30,7 +30,7 @@ export default function Explorer() {
 
   return (
     <>
-      <section id="projets" className="mx-auto max-w-5xl px-4 py-24 sm:px-6">
+      <section id="projets" className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-24">
         <Reveal>
           <TitreSection kicker="Réalisations" titre="Projets" />
           <p className="mt-3 max-w-2xl text-muted">
@@ -40,7 +40,11 @@ export default function Explorer() {
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filtrer par technologie">
+          <div
+            className="defile-x -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+            role="group"
+            aria-label="Filtrer par technologie"
+          >
             <Puce actif={filtre === null} onClick={() => setFiltre(null)}>
               Tous
             </Puce>
@@ -52,7 +56,7 @@ export default function Explorer() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-6 sm:mt-10 md:grid-cols-2">
           {visibles.map((p, i) => (
             <div
               key={`${filtre ?? "tous"}-${p.slug}`}
@@ -65,7 +69,7 @@ export default function Explorer() {
         </div>
 
         <Reveal>
-          <h3 className="mt-16 text-sm font-semibold uppercase tracking-wider text-muted">
+          <h3 className="mt-12 text-sm font-semibold uppercase tracking-wider text-muted sm:mt-16">
             Autres projets
           </h3>
         </Reveal>
@@ -86,7 +90,7 @@ export default function Explorer() {
       </section>
 
       <section id="competences" className="border-y border-line bg-surface">
-        <div className="mx-auto max-w-5xl px-4 py-24 sm:px-6">
+        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-24">
           <Reveal>
             <TitreSection kicker="Savoir-faire" titre="Compétences" />
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
@@ -283,7 +287,7 @@ function Puce({
       type="button"
       onClick={onClick}
       aria-pressed={actif}
-      className={`cursor-pointer rounded-full border px-3 py-1 text-sm transition-all duration-300 ${
+      className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 py-1 text-sm transition-all duration-300 ${
         actif
           ? "scale-105 border-accent bg-accent text-surface shadow-md"
           : "border-line bg-surface text-muted hover:-translate-y-0.5 hover:border-accent hover:text-accent"

@@ -51,6 +51,9 @@ export const identite = {
   sousTitre: "Aussi à l'aise en full-stack avec Next.js",
   accroche:
     "De 2023 à 2026, j'ai été développeuse à l'ASIN, l'Agence des Systèmes d'Information et du Numérique du Bénin, mon pays d'origine. J'y ai conçu des APIs et des services web en production pour le portail national des services publics, dont un moteur de recherche sémantique. En parallèle, je réalise des sites complets pour des clients et des projets personnels.",
+  /** Version courte de l'accroche, affichée sur téléphone */
+  accrocheCourte:
+    "Développeuse à l'ASIN, au Bénin, de 2023 à 2026 : APIs et services web en production pour le portail national des services publics, dont un moteur de recherche sémantique.",
   ville: "Valenciennes (59)",
   mobilite: "Postes à Valenciennes, Lille et alentours · missions freelance à distance",
   disponibilite: "Disponible dès décembre 2026 : CDI et missions freelance",

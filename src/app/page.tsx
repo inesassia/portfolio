@@ -25,6 +25,7 @@ export default function Accueil() {
         {/* Accroche */}
         <section className="relative isolate overflow-hidden">
           <div className="grid-bg absolute inset-0 -z-10 opacity-60" aria-hidden />
+          <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-b from-transparent to-bg" aria-hidden />
           <div className="blob -z-10 left-[-10%] top-[-10%] h-80 w-80 bg-accent" aria-hidden />
           <div
             className="blob -z-10 right-[-5%] top-[20%] h-72 w-72 bg-pro"
@@ -32,7 +33,7 @@ export default function Accueil() {
             aria-hidden
           />
 
-          <div className="mx-auto max-w-5xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
+          <div className="mx-auto max-w-5xl px-4 pb-12 pt-10 sm:px-6 sm:pb-20 sm:pt-24">
             <p
               className="enter inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-sm text-muted backdrop-blur"
               style={{ animationDelay: "0ms" }}
@@ -41,14 +42,14 @@ export default function Accueil() {
               {identite.disponibilite}
             </p>
             <h1
-              className="enter mt-6 font-serif text-5xl leading-[1.02] sm:text-8xl"
+              className="enter mt-5 font-serif text-5xl leading-[1.02] sm:mt-6 sm:text-8xl"
               style={{ animationDelay: "120ms" }}
             >
               {identite.prenom}
               <br />
               <span className="text-gradient">{identite.nom}</span>
             </h1>
-            <p className="enter mt-6 text-xl font-medium sm:text-2xl" style={{ animationDelay: "240ms" }}>
+            <p className="enter mt-4 text-lg font-medium sm:mt-6 sm:text-2xl" style={{ animationDelay: "240ms" }}>
               {identite.titre}
             </p>
             <p
@@ -57,10 +58,11 @@ export default function Accueil() {
             >
               Je construis <Typewriter mots={expressions} />
             </p>
-            <p className="enter mt-6 max-w-2xl leading-relaxed text-muted" style={{ animationDelay: "420ms" }}>
-              {identite.accroche}
+            <p className="enter mt-5 max-w-2xl leading-relaxed text-muted sm:mt-6" style={{ animationDelay: "420ms" }}>
+              <span className="sm:hidden">{identite.accrocheCourte}</span>
+              <span className="hidden sm:inline">{identite.accroche}</span>
             </p>
-            <div className="enter mt-8 flex flex-wrap gap-3" style={{ animationDelay: "520ms" }}>
+            <div className="enter mt-6 flex flex-wrap gap-3 sm:mt-8" style={{ animationDelay: "520ms" }}>
               <a
                 href="#projets"
                 className="group rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
@@ -76,20 +78,26 @@ export default function Accueil() {
               </a>
             </div>
 
-            <dl className="mt-16 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+            <dl className="mt-10 grid max-w-3xl grid-cols-3 gap-2 sm:mt-16 sm:gap-4">
               {[
-                { v: "2023 – 2026", l: "En production sur le portail national du Bénin" },
-                { v: "Master IA", l: "Big Data & Intelligence Artificielle, 2026" },
-                { v: "Full-stack", l: "Python côté serveur, Next.js côté interface" },
+                { v: "2023 – 2026", vc: "2023–26", l: "En production sur le portail national du Bénin", lc: "Portail national du Bénin" },
+                { v: "Master IA", vc: "Master IA", l: "Big Data & Intelligence Artificielle, 2026", lc: "Big Data & IA, 2026" },
+                { v: "Full-stack", vc: "Full-stack", l: "Python côté serveur, Next.js côté interface", lc: "Python et Next.js" },
               ].map((c, i) => (
                 <div
                   key={c.v}
-                  className="enter card-glow rounded-2xl border border-line bg-surface/80 p-5 backdrop-blur"
+                  className="enter card-glow rounded-xl border border-line bg-surface/80 p-3 backdrop-blur sm:rounded-2xl sm:p-5"
                   style={{ animationDelay: `${640 + i * 110}ms` }}
                 >
                   <dt className="sr-only">{c.l}</dt>
-                  <dd className="font-serif text-3xl">{c.v}</dd>
-                  <dd className="mt-1 text-sm text-muted">{c.l}</dd>
+                  <dd className="font-serif text-xl leading-tight sm:text-3xl">
+                    <span className="sm:hidden">{c.vc}</span>
+                    <span className="hidden sm:inline">{c.v}</span>
+                  </dd>
+                  <dd className="mt-1 text-xs leading-snug text-muted sm:text-sm">
+                    <span className="sm:hidden">{c.lc}</span>
+                    <span className="hidden sm:inline">{c.l}</span>
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -114,11 +122,11 @@ export default function Accueil() {
         <Explorer />
 
         {/* Parcours */}
-        <section id="parcours" className="mx-auto max-w-5xl px-4 py-24 sm:px-6">
+        <section id="parcours" className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-24">
           <Reveal>
             <TitreSection kicker="Expérience" titre="Parcours" />
           </Reveal>
-          <ol className="relative mt-12 space-y-8 pl-8 sm:pl-10">
+          <ol className="relative mt-8 space-y-6 pl-8 sm:mt-12 sm:space-y-8 sm:pl-10">
             <span
               className="absolute bottom-2 left-[5px] top-2 w-px bg-linear-to-b from-accent via-pro to-transparent"
               aria-hidden
@@ -152,7 +160,7 @@ export default function Accueil() {
             ))}
           </ol>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2">
+          <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-6">
             <Reveal className="card-glow rounded-2xl border border-line bg-surface p-6">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">Formation</h3>
               <ul className="mt-4 space-y-4">
@@ -180,11 +188,11 @@ export default function Accueil() {
         {/* Freelance */}
         <section id="freelance" className="relative overflow-hidden border-y border-line bg-surface">
           <div className="blob -z-0 bottom-[-30%] right-[-10%] h-96 w-96 bg-accent opacity-20" aria-hidden />
-          <div className="relative mx-auto max-w-5xl px-4 py-24 sm:px-6">
+          <div className="relative mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-24">
             <Reveal>
               <TitreSection kicker="Indépendants, associations, PME" titre="Ce que je peux faire pour vous" />
             </Reveal>
-            <ul className="mt-12 grid gap-6 sm:grid-cols-2">
+            <ul className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6">
               {offreFreelance.map((o, i) => (
                 <Reveal
                   as="li"
@@ -207,7 +215,7 @@ export default function Accueil() {
         </section>
 
         {/* Contact */}
-        <section id="contact" className="mx-auto max-w-5xl px-4 py-24 sm:px-6">
+        <section id="contact" className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-24">
           <Reveal className="relative overflow-hidden rounded-3xl bg-ink p-8 text-bg sm:p-14">
             <div className="blob right-[-10%] top-[-30%] h-72 w-72 bg-accent opacity-40" aria-hidden />
             <div className="blob bottom-[-40%] left-[20%] h-64 w-64 bg-pro opacity-30" style={{ animationDelay: "-9s" }} aria-hidden />
