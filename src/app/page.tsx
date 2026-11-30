@@ -97,12 +97,15 @@ export default function Accueil() {
         </section>
 
         {/* Bandeau de technologies */}
-        <div className="marquee overflow-hidden border-y border-line bg-surface py-4" aria-hidden>
-          <div className="marquee-track gap-10 pr-10">
+        <div className="marquee overflow-hidden border-y border-line bg-surface py-3" aria-hidden>
+          <div className="marquee-track gap-8 pr-8">
             {[...toutesCompetences, ...toutesCompetences].map((c, i) => (
-              <span key={i} className="flex items-center gap-10 whitespace-nowrap font-serif text-2xl text-muted">
+              <span
+                key={i}
+                className="flex items-center gap-8 whitespace-nowrap text-sm tracking-wide text-muted"
+              >
                 {c}
-                <span className="text-accent">✦</span>
+                <span className="h-1 w-1 rounded-full bg-accent/60" />
               </span>
             ))}
           </div>
