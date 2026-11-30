@@ -49,7 +49,7 @@ export default function Accueil() {
               <br />
               <span className="text-gradient">{identite.nom}</span>
             </h1>
-            <p className="enter mt-4 text-lg font-medium sm:mt-6 sm:text-2xl" style={{ animationDelay: "240ms" }}>
+            <p className="enter mt-4 text-balance text-lg font-medium sm:mt-6 sm:text-2xl" style={{ animationDelay: "240ms" }}>
               {identite.titre}
             </p>
             <p
@@ -90,7 +90,7 @@ export default function Accueil() {
                   style={{ animationDelay: `${640 + i * 110}ms` }}
                 >
                   <dt className="sr-only">{c.l}</dt>
-                  <dd className="font-serif text-xl leading-tight sm:text-3xl">
+                  <dd className="whitespace-nowrap font-serif text-[clamp(1rem,5.2vw,1.25rem)] leading-tight sm:text-3xl">
                     <span className="sm:hidden">{c.vc}</span>
                     <span className="hidden sm:inline">{c.v}</span>
                   </dd>
