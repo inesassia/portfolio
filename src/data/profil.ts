@@ -60,7 +60,7 @@ export const identite = {
   // À compléter : URL du profil LinkedIn (laisser null pour masquer le lien)
   linkedin: null as string | null,
   // À compléter après la mise en ligne (ex. "https://ines-hounkponou.vercel.app") : s'affiche sur le CV
-  site: null as string | null,
+  site: "https://ines-hounkponou.vercel.app" as string | null,
 };
 
 /** Textes propres au CV (page /cv et PDF). Le téléphone n'y figure volontairement pas. */
