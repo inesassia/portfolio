@@ -1,0 +1,145 @@
+/* Mise en page du CV : une feuille A4, toujours en clair (écran et impression). */
+
+.cv-ecran {
+  min-height: 100vh;
+  background: #e9e7e2;
+  padding: 24px 16px 48px;
+  color-scheme: light;
+}
+
+.cv-barre {
+  max-width: 210mm;
+  margin: 0 auto 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #16181d;
+}
+.cv-bouton {
+  background: #1f4e79;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.cv-feuille {
+  --cv-accent: #1f4e79;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 10mm 14mm;
+  background: #fff;
+  color: #1c1f24;
+  font-size: 9.05pt;
+  line-height: 1.32;
+  box-shadow: 0 10px 40px -10px rgb(0 0 0 / 0.25);
+}
+
+.cv-feuille h1 {
+  font-size: 22pt;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+.cv-titre {
+  margin-top: 3px;
+  font-size: 12.5pt;
+  font-weight: 600;
+  color: var(--cv-accent);
+}
+.cv-coord {
+  margin-top: 2px;
+  color: #5b616e;
+}
+.cv-coord a {
+  color: inherit;
+}
+
+.cv-feuille section {
+  margin-top: 7px;
+}
+.cv-feuille h2 {
+  margin-bottom: 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--cv-accent);
+  font-size: 10.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cv-accent);
+}
+.cv-feuille ul {
+  padding-left: 14px;
+  list-style: disc;
+}
+.cv-feuille li::marker {
+  color: var(--cv-accent);
+}
+.cv-bloc + .cv-bloc {
+  margin-top: 5px;
+}
+.cv-ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cv-ligne em {
+  flex-shrink: 0;
+  color: #5b616e;
+}
+.cv-lien {
+  flex-shrink: 0;
+  color: var(--cv-accent);
+}
+.cv-stack {
+  color: #5b616e;
+  font-size: 8.8pt;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  .cv-ecran {
+    padding: 0;
+    background: #fff;
+  }
+  .cv-barre {
+    display: none;
+  }
+  .cv-feuille {
+    box-shadow: none;
+    max-width: none;
+    width: 210mm;
+    height: 297mm;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 640px) {
+  .cv-feuille {
+    padding: 20px 16px;
+    min-height: 0;
+  }
+  .cv-ligne {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.cv-mission {
+  margin-top: 3px;
+  padding-left: 8px;
+  border-left: 2px solid #d6e2ee;
+}
+.cv-mission > .cv-ligne span {
+  font-weight: 600;
+  font-style: italic;
+}
