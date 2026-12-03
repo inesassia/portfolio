@@ -255,19 +255,19 @@ export const projets: Projet[] = [
     cadre: "perso",
     statut: "En ligne pour l'événement de 2025",
     contexte:
-      "Les organisateurs d'un événement (formations, plénières, masterclass) devaient gérer les inscriptions, encaisser les paiements et contrôler les entrées.",
+      "Les organisateurs d'un événement (formations, plénières, masterclass) devaient gérer les inscriptions, envoyer les billets et contrôler les entrées.",
     realisation: [
       "Formulaire d'inscription en plusieurs étapes : infos personnelles, catégorie, logistique, masterclass, récapitulatif",
-      "Paiement en ligne par mobile money (FedaPay)",
+      "Prototype de paiement mobile money (FedaPay) testé en mode sandbox, non mis en production",
       "Billet PDF avec QR code généré et envoyé automatiquement par email",
-      "Back-office Django pour suivre les participants et les paiements",
+      "Back-office Django pour suivre les participants et les inscriptions",
     ],
     resultat:
       "Plateforme utilisée pour les inscriptions réelles de l'événement en 2025, mise hors ligne une fois l'événement passé.",
     stack: ["Python", "Django", "Django REST Framework", "PostgreSQL", "Docker", "FedaPay"],
     liens: [{ label: "Code source", href: "https://github.com/inesassia/ExpansionNew" }],
     resumeCv:
-      "Inscriptions, paiement mobile money (FedaPay), billets PDF avec QR code par email. Utilisé pour un événement en 2025.",
+      "Inscriptions en plusieurs étapes, billets PDF avec QR code par email, prototype de paiement FedaPay (test). Utilisé en 2025.",
   },
   {
     slug: "alliance",
