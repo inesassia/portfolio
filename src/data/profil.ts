@@ -283,11 +283,11 @@ export const projets: Projet[] = [
       "Signalement, blocage et espace de modération",
       "Validation des données (zod) et vérification de la configuration au démarrage",
     ],
-    resultat: "MVP complet couvert par 18 fichiers de tests automatisés.",
+    resultat: "MVP complet couvert par 17 fichiers de tests automatisés.",
     stack: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "NextAuth", "Vitest"],
     liens: [{ label: "Code source", href: "https://github.com/inesassia/love_site" }],
     resumeCv:
-      "Application de rencontre : profils et photos, matchs, messagerie, signalement et modération. 18 fichiers de tests automatisés.",
+      "Application de rencontre : profils et photos, matchs, messagerie, signalement et modération. 17 fichiers de tests automatisés.",
   },
 ];
 
