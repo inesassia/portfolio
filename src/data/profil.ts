@@ -85,7 +85,7 @@ export const cv = {
     "Déploiements applicatifs (Jenkins, GitLab CI, Docker, Vercel) · Tests techniques et fonctionnels",
     "Maintenance applicative (TMA) · Analyse d'incidents en production · Travail en environnement client",
   ],
-  stackPro: "Java, JavaScript, Python (FastAPI), Docker, Jenkins, GitLab CI, Postman, Graylog, Grafana, GLPI, Redmine",
+  stackPro: "Java, JavaScript, Python (FastAPI), NestJS, Docker, Jenkins, GitLab CI, Postman, Graylog, Grafana, GLPI, Redmine",
   stackProjets: "TypeScript, Next.js, React, Prisma, PostgreSQL, Tailwind CSS, Django, Django REST Framework, Vitest, Vercel",
   /** Projets affichés sur le CV, dans cet ordre (slugs de `projets`) */
   projets: ["fonbench", "mathspro", "expansion"],
@@ -308,7 +308,7 @@ export const autresProjets: { titre: string; description: string; stack: string[
 export const competences: GroupeCompetences[] = [
   {
     titre: "Backend",
-    pro: ["Java", "JavaScript", "Python", "FastAPI", "API REST"],
+    pro: ["Java", "JavaScript", "Python", "FastAPI", "NestJS", "API REST"],
     projets: ["Django", "Django REST Framework", "Node.js"],
   },
   {
