@@ -11,6 +11,7 @@ const techsProjets = Array.from(new Set(projets.flatMap((p) => p.stack)));
 const couvertures: Record<string, { degrade: string; symbole: string }> = {
   "recherche-semantique": { degrade: "from-[#0f766e] to-[#1f4e79]", symbole: "⌕" },
   fonbench: { degrade: "from-[#b45309] to-[#0f766e]", symbole: "∿" },
+  "eeg-epilepsie": { degrade: "from-[#be123c] to-[#4338ca]", symbole: "⌇" },
   mathspro: { degrade: "from-[#1B4FD8] to-[#FF6B35]", symbole: "∑" },
   expansion: { degrade: "from-[#7c3aed] to-[#db2777]", symbole: "✦" },
   alliance: { degrade: "from-[#be123c] to-[#f59e0b]", symbole: "♡" },
@@ -35,7 +36,7 @@ export default function Explorer() {
         <Reveal>
           <TitreSection kicker="Réalisations" titre="Projets" />
           <p className="mt-3 max-w-2xl text-muted">
-            Un projet en entreprise, mon mémoire de recherche et des projets menés de bout en bout. Filtrez par technologie
+            Un projet en entreprise, deux travaux de recherche et des projets menés de bout en bout. Filtrez par technologie
             pour voir où je l&apos;ai utilisée.
           </p>
         </Reveal>

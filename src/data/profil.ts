@@ -153,7 +153,7 @@ export const formations: Formation[] = [
     diplome: "Licence Génie Logiciel & Systèmes d'Information",
     ecole: "Faculté des Sciences de Gabès (Tunisie)",
     annee: "2022",
-    detail: "Projet de fin d'études : détection de crises épileptiques par IA à partir de signaux EEG",
+    detail: "Projet de fin d'études : détection de crises épileptiques par IA sur signaux EEG, modernisé en 2026 (98 %, démo en ligne)",
   },
 ];
 
@@ -202,6 +202,30 @@ export const projets: Projet[] = [
     ],
     resumeCv:
       "Benchmark de 6 modèles de reconnaissance vocale sur le fon, puis adaptation de MMS-1b : taux d'erreur de 83 % à 19,3 % (fine-tuning), 28,8 % avec LoRA (0,82 % des paramètres). Création du T-WER, une métrique qui tient compte des tons.",
+  },
+  {
+    slug: "eeg-epilepsie",
+    titre: "Détection de crises épileptiques",
+    sousTitre: "Projet de fin d'études de Licence (2022), modernisé en 2026 · signaux EEG",
+    cadre: "recherche",
+    statut: "Démo en ligne",
+    contexte:
+      "Repérer les crises dans un EEG demande de longues heures de relecture aux neurologues. Ce projet de fin d'études, soutenu en 2022, classait des signaux EEG de la base publique de l'Université de Bonn. Je l'ai repris en 2026 pour le rendre rigoureux, reproductible et utilisable.",
+    realisation: [
+      "Code de 2022 conservé tel quel, et ses résultats reproduits à 0,1 point près",
+      "Évaluation corrigée : les enregistrements de test ne sont jamais vus à l'entraînement",
+      "29 attributs au lieu de 5 (Hjorth, bandes de fréquence, ondelettes) et 6 modèles comparés",
+      "Paquet Python testé avec intégration continue, interface web pour analyser son propre EEG",
+    ],
+    resultat:
+      "98,1 % d'exactitude équilibrée pour distinguer une crise de tout le reste : 97,1 % des crises détectées, moins de 1 % de fausses alarmes.",
+    stack: ["Python", "IA", "scikit-learn", "Traitement du signal", "Gradio"],
+    liens: [
+      { label: "Démo", href: "https://huggingface.co/spaces/inesassia/eeg-epilepsie-demo" },
+      { label: "Code source", href: "https://github.com/inesassia/eeg-epilepsie" },
+    ],
+    resumeCv:
+      "Classification de signaux EEG (base de Bonn) : 98 % d'exactitude équilibrée sur des enregistrements jamais vus, 29 attributs, 6 modèles, démo en ligne.",
   },
   {
     slug: "mathspro",
