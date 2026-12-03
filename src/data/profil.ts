@@ -85,7 +85,7 @@ export const cv = {
     "Déploiements applicatifs (Jenkins, GitLab CI, Docker, Vercel) · Tests techniques et fonctionnels",
     "Maintenance applicative (TMA) · Analyse d'incidents en production · Travail en environnement client",
   ],
-  stackPro: "Java, JavaScript, Python (FastAPI), NestJS, Docker, Jenkins, GitLab CI, Postman, Graylog, Grafana",
+  stackPro: "Python (FastAPI), JavaScript, NestJS, Docker, Jenkins, GitLab CI, Postman, Graylog, Grafana",
   stackProjets: "TypeScript, Next.js, React, Prisma, PostgreSQL, Tailwind CSS, Django, Django REST Framework, Vitest, Vercel",
   /** Projets affichés sur le CV, dans cet ordre (slugs de `projets`) */
   projets: ["fonbench", "mathspro", "expansion"],
@@ -174,7 +174,7 @@ export const projets: Projet[] = [
       "Tests et déploiement en production",
     ],
     resultat: "Recherche intelligente intégrée au portail national des services publics du Bénin, utilisée en production.",
-    stack: ["Python", "FastAPI", "IA", "Recherche sémantique", "Java", "Jenkins"],
+    stack: ["Python", "FastAPI", "IA", "Recherche sémantique", "API REST", "Jenkins"],
     liens: [],
     note: "Projet réalisé en entreprise : le code n'est pas public.",
   },
@@ -308,7 +308,7 @@ export const autresProjets: { titre: string; description: string; stack: string[
 export const competences: GroupeCompetences[] = [
   {
     titre: "Backend",
-    pro: ["Java", "JavaScript", "Python", "FastAPI", "NestJS", "API REST"],
+    pro: ["Python", "FastAPI", "API REST", "JavaScript", "NestJS"],
     projets: ["Django", "Django REST Framework", "Node.js"],
   },
   {
