@@ -85,7 +85,7 @@ export const cv = {
     "Déploiements applicatifs (Jenkins, GitLab CI, Docker, Vercel) · Tests techniques et fonctionnels",
     "Maintenance applicative (TMA) · Analyse d'incidents en production · Travail en environnement client",
   ],
-  stackPro: "Python, Java, FastAPI, NestJS, Docker, Jenkins, GitLab CI, Postman, Graylog, Grafana, GLPI, Redmine",
+  stackPro: "Java, JavaScript, Python (FastAPI), Docker, Jenkins, GitLab CI, Postman, Graylog, Grafana, GLPI, Redmine",
   stackProjets: "TypeScript, Next.js, React, Prisma, PostgreSQL, Tailwind CSS, Django, Django REST Framework, Vitest, Vercel",
   /** Projets affichés sur le CV, dans cet ordre (slugs de `projets`) */
   projets: ["fonbench", "mathspro", "expansion"],
@@ -104,7 +104,7 @@ export const experiences: Experience[] = [
         titre: "Maintenance applicative (TMA) du portail service-public.bj",
         periode: "Novembre 2024 – novembre 2026",
         points: [
-          "Conception et intégration d'un moteur de recherche sémantique intelligent au sein du portail",
+          "Conception d'une API de recherche sémantique en Python (FastAPI), intégrée au portail développé en Java",
           "Développement d'un module arithmétique sur le backend",
           "Participation à l'intégration du module d'authentification entreprise",
           "Optimisation de la gestion des exceptions pour les services interconnectés à l'API APIEX",
@@ -169,12 +169,12 @@ export const projets: Projet[] = [
     contexte:
       "Le portail national des services publics du Bénin (service-public.bj) regroupe de nombreux e-services. Les usagers doivent retrouver le bon service à partir de leur besoin, exprimé avec leurs propres mots.",
     realisation: [
-      "Conception du moteur de recherche sémantique",
-      "Intégration au backend du portail et exposition via l'API",
+      "Conception du moteur de recherche sémantique, exposé sous forme d'API en Python (FastAPI)",
+      "Intégration de cette API au framework du portail, développé en Java",
       "Tests et déploiement en production",
     ],
     resultat: "Recherche intelligente intégrée au portail national des services publics du Bénin, utilisée en production.",
-    stack: ["Python", "IA", "Recherche sémantique", "API REST", "Jenkins"],
+    stack: ["Python", "FastAPI", "IA", "Recherche sémantique", "Java", "Jenkins"],
     liens: [],
     note: "Projet réalisé en entreprise : le code n'est pas public.",
   },
@@ -308,7 +308,7 @@ export const autresProjets: { titre: string; description: string; stack: string[
 export const competences: GroupeCompetences[] = [
   {
     titre: "Backend",
-    pro: ["Python", "API REST", "FastAPI", "NestJS", "Java"],
+    pro: ["Java", "JavaScript", "Python", "FastAPI", "API REST"],
     projets: ["Django", "Django REST Framework", "Node.js"],
   },
   {
