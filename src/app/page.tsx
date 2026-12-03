@@ -170,6 +170,7 @@ export default function Accueil() {
                     <p className="text-sm text-muted">
                       {f.ecole} · {f.annee}
                     </p>
+                    {f.detail && <p className="mt-1 text-sm leading-relaxed">{f.detail}</p>}
                   </li>
                 ))}
               </ul>

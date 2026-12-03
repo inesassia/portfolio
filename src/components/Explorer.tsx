@@ -10,6 +10,7 @@ const techsProjets = Array.from(new Set(projets.flatMap((p) => p.stack)));
 /** Couverture visuelle de chaque projet : dégradé + motif + symbole. */
 const couvertures: Record<string, { degrade: string; symbole: string }> = {
   "recherche-semantique": { degrade: "from-[#0f766e] to-[#1f4e79]", symbole: "⌕" },
+  fonbench: { degrade: "from-[#b45309] to-[#0f766e]", symbole: "∿" },
   mathspro: { degrade: "from-[#1B4FD8] to-[#FF6B35]", symbole: "∑" },
   expansion: { degrade: "from-[#7c3aed] to-[#db2777]", symbole: "✦" },
   alliance: { degrade: "from-[#be123c] to-[#f59e0b]", symbole: "♡" },
@@ -34,7 +35,7 @@ export default function Explorer() {
         <Reveal>
           <TitreSection kicker="Réalisations" titre="Projets" />
           <p className="mt-3 max-w-2xl text-muted">
-            Un projet en entreprise et des projets menés de bout en bout. Filtrez par technologie
+            Un projet en entreprise, mon mémoire de recherche et des projets menés de bout en bout. Filtrez par technologie
             pour voir où je l&apos;ai utilisée.
           </p>
         </Reveal>
@@ -184,7 +185,7 @@ function CarteProjet({ projet: p, filtre }: { projet: Projet; filtre: string | n
         </span>
         <div className="absolute left-5 top-4 flex flex-wrap items-center gap-2 text-xs">
           <span className="rounded-full bg-white/90 px-2.5 py-0.5 font-medium text-[#16181d]">
-            {p.cadre === "pro" ? "En entreprise" : "Projet"}
+            {{ pro: "En entreprise", recherche: "Recherche", perso: "Projet" }[p.cadre]}
           </span>
           <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-white backdrop-blur">
             {p.statut}

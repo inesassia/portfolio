@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   description: `CV de ${identite.prenom} ${identite.nom}, ${identite.titre}.`,
 };
 
-const sansProtocole = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const sansProtocole = (url: string) =>
+  url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
 
 export default function PageCV() {
   const projetsCv = cv.projets
@@ -125,12 +126,15 @@ export default function PageCV() {
         <section>
           <h2>Formation</h2>
           {formations.map((f) => (
-            <p key={f.diplome} className="cv-ligne">
-              <span>
-                <strong>{f.diplome}</strong>, {f.ecole}
-              </span>
-              <em>{f.annee}</em>
-            </p>
+            <div key={f.diplome}>
+              <p className="cv-ligne">
+                <span>
+                  <strong>{f.diplome}</strong>, {f.ecole}
+                </span>
+                <em>{f.annee}</em>
+              </p>
+              {f.detail && <p className="cv-stack">{f.detail}</p>}
+            </div>
           ))}
         </section>
 

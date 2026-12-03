@@ -18,14 +18,20 @@ export type Experience = {
   contexteCv?: string;
 };
 
-export type Formation = { diplome: string; ecole: string; annee: string };
+export type Formation = {
+  diplome: string;
+  ecole: string;
+  annee: string;
+  /** Mémoire ou projet de fin d'études */
+  detail?: string;
+};
 
 export type Projet = {
   slug: string;
   titre: string;
   sousTitre: string;
-  /** "pro" = réalisé en poste (code non public), "perso" = projet personnel ou client */
-  cadre: "pro" | "perso";
+  /** "pro" = réalisé en poste (code non public), "recherche" = travail universitaire, "perso" = projet personnel ou client */
+  cadre: "pro" | "recherche" | "perso";
   statut: string;
   contexte: string;
   realisation: string[];
@@ -60,7 +66,8 @@ export const identite = {
   email: "inesassiahounkponou@gmail.com",
   cv: "/CV_Ines_HOUNKPONOU.pdf",
   github: "https://github.com/inesassia",
-  // À compléter : URL du profil LinkedIn (laisser null pour masquer le lien)
+  // Masqué tant que le profil n'est pas à jour. Pour le réafficher :
+  // "https://www.linkedin.com/in/ines-assia-hounkponou-a56156235/"
   linkedin: null as string | null,
   // À compléter après la mise en ligne (ex. "https://ines-hounkponou.vercel.app") : s'affiche sur le CV
   site: "https://ines-hounkponou.vercel.app" as string | null,
@@ -70,10 +77,10 @@ export const identite = {
 export const cv = {
   profil: [
     "Développeuse junior de 2023 à 2026 à l'ASIN (Agence des Systèmes d'Information et du Numérique du Bénin), sur des e-services publics en production : conception d'APIs REST, développement de nouveaux services, tests et déploiements.",
-    "Diplômée d'un Master Big Data & Intelligence Artificielle (2026). J'ai conçu et intégré un moteur de recherche sémantique sur le portail national des services publics du Bénin, et je réalise aussi des applications web complètes en Next.js.",
+    "Diplômée d'un Master Big Data & Intelligence Artificielle (2026), mémoire sur la reconnaissance vocale du fon. J'ai conçu un moteur de recherche sémantique pour le portail national du Bénin et je réalise des applications web en Next.js.",
   ],
   competences: [
-    "Conception d'APIs REST · Développement et intégration d'outils IA",
+    "Conception d'APIs REST · Intégration d'outils IA · Fine-tuning et évaluation de modèles (Hugging Face, LoRA)",
     "Applications web full-stack (Next.js, React, TypeScript) · Bases de données (PostgreSQL, Prisma)",
     "Déploiements applicatifs (Jenkins, GitLab CI, Docker, Vercel) · Tests techniques et fonctionnels",
     "Maintenance applicative (TMA) · Analyse d'incidents en production · Travail en environnement client",
@@ -81,7 +88,7 @@ export const cv = {
   stackPro: "Python, Java, Django, FastAPI, NestJS, Docker, Jenkins, GitLab CI, Postman, Graylog, Grafana, GLPI, Redmine",
   stackProjets: "TypeScript, Next.js, React, Prisma, PostgreSQL, Tailwind CSS, Django REST Framework, Vitest, Vercel",
   /** Projets affichés sur le CV, dans cet ordre (slugs de `projets`) */
-  projets: ["mathspro", "expansion", "alliance"],
+  projets: ["fonbench", "mathspro", "expansion"],
 };
 
 export const experiences: Experience[] = [
@@ -136,11 +143,17 @@ export const experiences: Experience[] = [
 ];
 
 export const formations: Formation[] = [
-  { diplome: "Master Big Data & Intelligence Artificielle", ecole: "ESGIS Bénin", annee: "2026" },
+  {
+    diplome: "Master Big Data & Intelligence Artificielle",
+    ecole: "ESGIS Bénin",
+    annee: "2026",
+    detail: "Mémoire : reconnaissance automatique de la parole pour le fon, langue tonale du Bénin (FonBench)",
+  },
   {
     diplome: "Licence Génie Logiciel & Systèmes d'Information",
     ecole: "Faculté des Sciences de Gabès (Tunisie)",
     annee: "2022",
+    detail: "Projet de fin d'études : détection de crises épileptiques par IA à partir de signaux EEG",
   },
 ];
 
@@ -166,6 +179,31 @@ export const projets: Projet[] = [
     note: "Projet réalisé en entreprise : le code n'est pas public.",
   },
   {
+    slug: "fonbench",
+    titre: "FonBench",
+    sousTitre: "Mémoire de Master · reconnaissance vocale du fon, langue tonale du Bénin",
+    cadre: "recherche",
+    statut: "Publié · 2026",
+    contexte:
+      "Le fon, parlé par des millions de personnes au Bénin, n'a presque aucun outil de reconnaissance vocale. Plusieurs modèles multilingues récents annoncent le prendre en charge, mais aucune étude n'avait mesuré ce qu'ils valent réellement sur cette langue.",
+    realisation: [
+      "Benchmark de 6 modèles de reconnaissance vocale multilingues (MMS, Whisper, XLSR-53, SeamlessM4T, AfriHuBERT, OmniASR) sur 3 541 enregistrements de test",
+      "Création du T-WER, une métrique qui pénalise les erreurs de ton, décisives dans une langue où le ton change le sens des mots",
+      "Adaptation de MMS-1b au fon : 4 configurations comparées, en fine-tuning complet et en LoRA",
+      "Expériences tracées sur Weights & Biases, modèles publiés sur Hugging Face, leaderboard interactif en ligne",
+    ],
+    resultat:
+      "Taux d'erreur sur les mots ramené de 83 % à 19,3 % après fine-tuning, et à 28,8 % avec LoRA en n'entraînant que 0,82 % des paramètres du modèle.",
+    stack: ["Python", "IA", "Hugging Face", "LoRA", "Weights & Biases", "Gradio"],
+    liens: [
+      { label: "Code source", href: "https://github.com/inesassia/FonBench" },
+      { label: "Leaderboard", href: "https://huggingface.co/spaces/inesassia/fonbench-leaderboard" },
+      { label: "Modèle", href: "https://huggingface.co/inesassia/fonbench-mms-1b-fon-ft" },
+    ],
+    resumeCv:
+      "Benchmark de 6 modèles de reconnaissance vocale sur le fon, puis adaptation de MMS-1b : taux d'erreur de 83 % à 19,3 % (fine-tuning), 28,8 % avec LoRA (0,82 % des paramètres). Création du T-WER, une métrique qui tient compte des tons.",
+  },
+  {
     slug: "mathspro",
     titre: "MathsPro",
     sousTitre: "Site et espace de gestion pour un professeur de maths à Valenciennes",
@@ -184,7 +222,7 @@ export const projets: Projet[] = [
     stack: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "Tailwind CSS", "Vitest", "Vercel"],
     liens: [{ label: "Voir le site", href: "https://mathspro-next.vercel.app" }],
     resumeCv:
-      "Site et back-office pour un professeur particulier : réservation de créneaux, gestion des demandes, groupes et calendrier, espace admin sécurisé (JWT). En production.",
+      "Site et back-office : réservation de créneaux, demandes, groupes, calendrier, admin sécurisé (JWT). En production.",
   },
   {
     slug: "expansion",
@@ -205,7 +243,7 @@ export const projets: Projet[] = [
     stack: ["Python", "Django", "Django REST Framework", "PostgreSQL", "Docker", "FedaPay"],
     liens: [{ label: "Code source", href: "https://github.com/inesassia/ExpansionNew" }],
     resumeCv:
-      "Inscriptions en plusieurs étapes, paiement mobile money (FedaPay), billets PDF avec QR code envoyés par email. Utilisé pour un événement en 2025.",
+      "Inscriptions, paiement mobile money (FedaPay), billets PDF avec QR code par email. Utilisé pour un événement en 2025.",
   },
   {
     slug: "alliance",
@@ -252,7 +290,7 @@ export const competences: GroupeCompetences[] = [
   {
     titre: "IA & données",
     pro: ["Recherche sémantique", "IA"],
-    projets: ["PostgreSQL", "Prisma", "SQLite"],
+    projets: ["Hugging Face", "LoRA", "Weights & Biases", "PostgreSQL", "Prisma", "SQLite"],
   },
   {
     titre: "Front & full-stack",
