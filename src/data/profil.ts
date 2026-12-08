@@ -76,7 +76,7 @@ export const identite = {
 /** Textes propres au CV (page /cv et PDF). Le téléphone n'y figure volontairement pas. */
 export const cv = {
   profil: [
-    "Développeuse junior de 2023 à 2026 à l'ASIN (Agence des Systèmes d'Information et du Numérique du Bénin), sur des e-services publics en production : conception d'APIs REST, développement de nouveaux services, tests et déploiements.",
+    "3 ans de développement à l'ASIN (Agence des Systèmes d'Information et du Numérique du Bénin), de 2023 à 2026, en stage puis comme développeuse junior, sur des e-services publics en production : conception d'APIs REST, développement de nouveaux services, tests et déploiements.",
     "Diplômée d'un Master Big Data & Intelligence Artificielle (2026), mémoire sur la reconnaissance vocale du fon. J'ai conçu un moteur de recherche sémantique pour le portail national du Bénin et je réalise des applications web en Next.js.",
   ],
   competences: [
@@ -125,7 +125,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    poste: "Stagiaire développement",
+    poste: "Développeuse (stage)",
     entreprise: "ASIN",
     contexte: "Direction des Systèmes d'Information et Digitalisation, Bénin",
     contexteCv: "Bénin",
