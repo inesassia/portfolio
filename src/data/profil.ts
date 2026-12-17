@@ -62,7 +62,7 @@ export const identite = {
     "Développeuse à l'ASIN, au Bénin, de 2023 à 2026 : APIs et services web en production pour le portail national des services publics, dont un moteur de recherche sémantique.",
   ville: "Valenciennes (59)",
   mobilite: "Postes à Valenciennes, Lille et alentours · missions freelance à distance",
-  disponibilite: "Disponible dès décembre 2026 : CDI et missions freelance",
+  disponibilite: "Disponible immédiatement : CDI et missions freelance",
   email: "inesassiahounkponou@gmail.com",
   cv: "/CV_Ines_HOUNKPONOU.pdf",
   github: "https://github.com/inesassia",

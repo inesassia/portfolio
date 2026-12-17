@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Explorer from "@/components/Explorer";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
@@ -257,7 +258,10 @@ export default function Accueil() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-4 py-8 text-sm text-muted sm:px-6">
           <span>
-            © 2026 {identite.prenom} {identite.nom}
+            © 2026 {identite.prenom} {identite.nom} ·{" "}
+            <Link href="/mentions-legales" className="hover:text-ink">
+              Mentions légales
+            </Link>
           </span>
           <a href="#" className="hover:text-ink">
             Retour en haut ↑

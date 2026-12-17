@@ -13,9 +13,20 @@ const serif = Instrument_Serif({
 const titre = `${identite.prenom} ${identite.nom} · ${identite.titre}`;
 
 export const metadata: Metadata = {
+  // Adresse de référence : sert à construire les liens absolus des aperçus de partage.
+  metadataBase: new URL("https://ines-hounkponou.vercel.app"),
   title: titre,
   description: identite.accroche,
-  openGraph: { title: titre, description: identite.accroche, locale: "fr_FR", type: "website" },
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: titre,
+    description: identite.accroche,
+    url: "/",
+    siteName: `${identite.prenom} ${identite.nom}`,
+    locale: "fr_FR",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: titre, description: identite.accroche },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
